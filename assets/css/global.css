@@ -150,3 +150,146 @@ div.lazy {
         transition: none;
     }
 }
+
+
+/* =====================================
+   DARK THEME - ACADEMIC HOMEPAGE
+   ===================================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg-main: #12141a;
+    --bg-card: #1c2029;
+    --bg-navbar: rgba(25, 29, 39, 0.85);
+    --bg-dark-box: #171a22;
+    --bg-deep-box: #101218;
+
+    --text-main: #e6e9ef;
+    --text-muted: #a5adbd;
+    --accent: #80bfff;
+    --border-dark: #343b49;
+}
+
+/* Background and general text */
+
+html,
+body {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+/* Headings */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+}
+
+/* Navbar */
+
+.navbar {
+    background-color: var(--bg-navbar) !important;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+/* Navbar links */
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: var(--text-main) !important;
+}
+
+/* Cards */
+
+.card {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-dark) !important;
+}
+
+/* Links */
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: #a8d5ff;
+}
+
+/* Secondary text */
+
+.text-muted,
+.text-secondary {
+    color: var(--text-muted) !important;
+}
+
+/* Background utility classes */
+
+.bg-light,
+.bg-white {
+    background-color: var(--bg-main) !important;
+    color: var(--text-main) !important;
+}
+
+/* Borders */
+
+.border,
+.border-bottom,
+.border-top {
+    border-color: var(--border-dark) !important;
+}
+
+/* Form fields */
+
+input,
+textarea,
+select {
+    background-color: var(--bg-card) !important;
+    color: var(--text-main) !important;
+    border-color: var(--border-dark) !important;
+}
+
+/* Tables */
+
+table {
+    color: var(--text-main) !important;
+}
+
+th,
+td {
+    border-color: var(--border-dark) !important;
+}
+
+/* Caixas mais escuras */
+
+.bg-dark,
+.alert,
+pre,
+blockquote {
+    background-color: var(--bg-dark-box) !important;
+    color: var(--text-main) !important;
+}
+
+/* Caixas de conteúdo mais profundas */
+
+.card-header,
+.card-footer {
+    background-color: var(--bg-dark-box) !important;
+    color: var(--text-main) !important;
+}
+
+/* Caixas de código */
+
+pre,
+code {
+    color: #b8d7ff;
+}
+
+/* Caixas de destaque */
+
+.abstract-body {
+    background-color: var(--bg-deep-box);
+    padding: 12px;
+    border-radius: 8px;
+}
