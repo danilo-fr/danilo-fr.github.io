@@ -1,6 +1,6 @@
 ---
 layout: default
-title : Outreach
+title: Outreach
 navbar_title: Outreach
 container_class: container-xl
 ---
@@ -8,6 +8,7 @@ container_class: container-xl
 {% assign cards_by_group = site.showcase | sort: "date" | reverse | where: "show", true | group_by_exp: "item", "item.group" %}
 
 {% for group in cards_by_group %}
+{% unless group.name == "Personal Galery" %}
 <h1>{{ group.name }}</h1>
 <div class="row grid mb-4">
     <div class="grid-sizer col-1"></div>
@@ -29,4 +30,147 @@ container_class: container-xl
     </div>
     {% endfor %}
 </div>
+{% endunless %}
 {% endfor %}
+
+
+<h1>Personal Gallery</h1>
+
+<div class="row grid mb-4 outreach-gallery">
+    <div class="grid-sizer"></div>
+
+    <!-- Foto 1 -->
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="grid-sizer col-1"></div>
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/outreach/1.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Astronomical Night in Dois Riachos"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openOutreachPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2015 - Astronomical Night in Dois Riachos, in the interior of Alagoas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Foto 6 -->
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/outreach/2.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Rocket workshop with children"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openOutreachPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2020 - Rocket workshop with underprivileged children from the Agreste region of Alagoas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Foto 9 -->
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/outreach/3.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Physics experiments for children and adolescents"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openOutreachPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2016 - Physics experiments for children and adolescents.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Foto 11 -->
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/outreach/4.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Brazilian Astronomical Society annual meeting"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openOutreachPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2025 - Presenting my research findings at the annual meeting of the Brazilian Astronomical Society, in Caxambu, MG.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Foto 12 -->
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/outreach/5.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Caatinga Rocket Cup"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openOutreachPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2025 – At the Caatinga Rocket Cup, held during the Northeast Astronomy Meeting in Caicó, Rio Grande do Norte (RN).
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Lightbox compartilhado -->
+<div
+    id="outreach-lightbox"
+    onclick="closeOutreachPhoto()"
+    style="display:none; position:fixed; z-index:9999; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); align-items:center; justify-content:center; cursor:zoom-out; padding:20px; box-sizing:border-box;"
+>
+    <button
+        type="button"
+        aria-label="Fechar imagem"
+        onclick="event.stopPropagation(); closeOutreachPhoto();"
+        style="position:absolute; top:20px; right:30px; color:white; background:transparent; border:none; font-size:40px; font-weight:bold; cursor:pointer; line-height:1;"
+    >
+        &times;
+    </button>
+
+    <img
+        id="outreach-lightbox-img"
+        alt=""
+        onclick="event.stopPropagation()"
+        style="max-width:95%; max-height:95%; object-fit:contain; cursor:default;"
+    >
+</div>
+
+<script>
+function openOutreachPhoto(src, alt) {
+    const lightbox = document.getElementById('outreach-lightbox');
+    const image = document.getElementById('outreach-lightbox-img');
+
+    image.src = src;
+    image.alt = alt;
+    lightbox.style.display = 'flex';
+}
+
+function closeOutreachPhoto() {
+    document.getElementById('outreach-lightbox').style.display = 'none';
+}
+</script>

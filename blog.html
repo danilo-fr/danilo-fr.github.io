@@ -6,26 +6,300 @@ body_attr: >-
   data-spy="scroll" data-target="#navbar-year" data-offset="100"
 ---
 
-{% assign blogs_by_year = site.posts | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+<h2 class="pt-3 mb-4" id="gallery">Reflections</h2>
 
-<div class="row">
-    <div class="col-12 col-lg-10">
-        {% for year in blogs_by_year %}
-        {% assign num_blogs = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in year.items %}
-                {% include widgets/blog_card.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
+{% assign all_posts = site.posts | sort: "date" | reverse %}
+
+<div class="blog-post-list" id="blog-post-list">
+    {% for item in all_posts %}
+    <div class="blog-post-item blog-post-card p-3"
+        data-post-index="{{ forloop.index0 }}">
+
+        <div class="row align-items-center">
+            {% if item.image %}
+            <div class="col-auto mb-2 mb-md-0">
+                <a href="{{ item.url | relative_url }}" class="blog-thumbnail-link">
+                    <img
+                        src="{{ item.image | relative_url }}"
+                        alt="{{ item.title }}"
+                        class="blog-post-image"
+                    >
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="{% if item.image %}col-8 col-md-9{% else %}col-12{% endif %}">
+                <h5 class="mb-2">
+                    <a href="{{ item.url | relative_url }}"
+                       class="blog-card-title text-decoration-none">
+                        {{ item.title }}
+                    </a>
+                </h5>
+
+                <div class="text-muted small mb-2">
+                    <i class="fas fa-calendar-alt"></i>
+                    {{ item.date | date: "%B %d, %Y" }}
+
+                    {% if item.tags %}
+                    <span class="ml-3">
+                        <i class="fas fa-tags"></i>
+                        {% for tag in item.tags %}
+                        <span class="badge badge-light">{{ tag }}</span>
+                        {% endfor %}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <div class="text-muted small">
+                    {% if item.excerpt %}
+                        {{ item.excerpt | strip_html | truncate: 300 }}
+                    {% else %}
+                        {{ item.content | strip_html | truncate: 300 }}
+                    {% endif %}
+                </div>
+
+                <div class="mt-2">
+                    <a href="{{ item.url | relative_url }}">
+                        Read more <i class="fas fa-angle-double-right"></i>
+                    </a>
+                </div>
+            </div>
         </div>
-        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+
+<div id="blog-page-info" class="blog-page-info"></div>
+
+<div id="blog-pagination" class="blog-pagination">
+    <button id="blog-prev" type="button" aria-label="Previous page">‹</button>
+    <div id="blog-page-numbers"></div>
+    <button id="blog-next" type="button" aria-label="Next page">›</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const posts = Array.from(document.querySelectorAll(".blog-post-item"));
+    const postsPerPage = 10;
+    const totalPages = Math.ceil(posts.length / postsPerPage);
+    let currentPage = 0;
+
+    const prevButton = document.getElementById("blog-prev");
+    const nextButton = document.getElementById("blog-next");
+    const pageNumbers = document.getElementById("blog-page-numbers");
+    const pageInfo = document.getElementById("blog-page-info");
+    const pagination = document.getElementById("blog-pagination");
+
+    function showBlogPage(page) {
+        currentPage = page;
+
+        posts.forEach((post, index) => {
+            post.style.display =
+                index >= page * postsPerPage &&
+                index < (page + 1) * postsPerPage ? "" : "none";
+        });
+
+        prevButton.disabled = page === 0;
+        nextButton.disabled = page === totalPages - 1;
+
+        pageNumbers.innerHTML = "";
+
+        for (let i = 0; i < totalPages; i++) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = i + 1;
+            button.className = "blog-page-number";
+
+            if (i === currentPage) {
+                button.classList.add("active");
+                button.setAttribute("aria-current", "page");
+            }
+
+            button.addEventListener("click", function () {
+                showBlogPage(i);
+            });
+
+            pageNumbers.appendChild(button);
+        }
+
+        const firstPost = page * postsPerPage + 1;
+        const lastPost = Math.min((page + 1) * postsPerPage, posts.length);
+
+        pageInfo.textContent =
+            "Showing " + firstPost + "–" + lastPost +
+            " of " + posts.length + " posts";
+
+    }
+
+    if (totalPages <= 1) {
+        pagination.style.display = "none";
+    } else {
+        prevButton.addEventListener("click", function () {
+            if (currentPage > 0) showBlogPage(currentPage - 1);
+        });
+
+        nextButton.addEventListener("click", function () {
+            if (currentPage < totalPages - 1) showBlogPage(currentPage + 1);
+        });
+
+        showBlogPage(0);
+    }
+
+    if (posts.length > 0) {
+        showBlogPage(0);
+    }
+});
+</script>
+
+
+<hr class="my-5">
+
+<h2 class="pt-3 mb-4" id="gallery">Personal Gallery</h2>
+
+<div class="row grid mb-4">
+    <div class="grid-sizer col-1"></div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/1.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="With Dr. Marcelo Emilio"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2024 - With Dr. Marcelo Emilio, my PhD supervisor, at the Paraná Astrophysics Workshop.
+                </p>
+            </div>
+        </div>
     </div>
 
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            {% for year in blogs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endfor %}
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/2.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="With Dr. Roberto Boczko"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2024 - With Dr. Roberto Boczko, in Barra do Piraí/RJ, during the training/selection process for the international astronomy olympiads.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/3.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Space Camp Brazil"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2012 - Space Camp Brazil, Taubaté/SP.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/4.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Undergraduate thesis defense at UFAL"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2019 - Undergraduate thesis defense at UFAL. From left to right: Dr. Jenner Barretto, Dr. Antônio Ornellas, and Dr. Ysmailyn Siqueira.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/5.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="With my friend Romualdo"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2025 - With my friend Romualdo.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/6.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="With Dr. Carlos Argolo"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2020 - With Dr. Carlos Argolo, at IFAL.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/7.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Father Cícero's Rock Church"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2016 - The Father Cícero's Rock Church in Dois Riachos, in the interior of Alagoas. An outreach activity by the Alagoas state education system.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-2 grid-item col-md-3 col-sm-6 col-6">
+        <div class="card border-0 shadow-sm bg-white">
+            <img
+                src="{{ '/assets/images/personal/8.jpeg' | relative_url }}"
+                class="w-100 rounded-xl-top"
+                alt="Father Cícero's Rock Church"
+                style="cursor: zoom-in;"
+                loading="lazy"
+                onclick="openPersonalPhoto(this.src, this.alt)"
+            >
+            <div class="card-body p-2">
+                <p class="card-text">
+                    2025 - Doctoral thesis defense at the National Observatory/Brazil.
+                </p>
+            </div>
         </div>
     </div>
 
