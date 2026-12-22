@@ -1,7 +1,7 @@
 ---
 layout: blog_post
 title: 'The Brazilian Educational Utopia'
-date: 2026-10-26
+date: 2026-12-21
 image: /assets/images/posts/chronus.png
 tags:
   - Blog
