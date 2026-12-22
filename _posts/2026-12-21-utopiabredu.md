@@ -11,7 +11,7 @@ tags:
 
 <div style="text-align: center; margin-bottom: 24px;">
   <img
-    src="{{ '/assets/images/posts/chronus.png' | relative_url }}"
+    src="{{ '/assets/images/posts/Education&Utopia.png' | relative_url }}"
     alt=""
     style="width: 100%; max-height: 450px; object-fit: cover; border-radius: 12px;"
   >
